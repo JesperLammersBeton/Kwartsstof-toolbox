@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lammers Beton - Toolbox Kwartsstof</title>
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-color: #1a1a1a;
+            --safety-blue: #28639F;
+            --hazard-amber: #F8C208;
+            --success-green: #2d8a4e;
+            --border-color: #d0d8e4;
+            --section-bg: #f7f9fb;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 620px;
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(40,99,159,0.10);
+            overflow: hidden;
+        }
+        .header-top {
+            background: var(--safety-blue);
+            padding: 16px 24px 14px 24px;
+        }
+        .header-logo-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .header-logo-row .logo-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            letter-spacing: 0.5px;
+        }
+        .header-logo-row .logo-name span {
+            color: #ffffff;
+        }
+        .header-badge {
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 3px;
+            letter-spacing: 0.5px;
+        }
+        .header-top h1 {
+            font-size: 19px;
+            color: #fff;
+            margin: 0 0 3px 0;
+            font-family: Arial, sans-serif;
+            font-weight: 700;
+        }
+        .header-top p {
+            color: var(--hazard-amber);
+            margin: 0;
+            font-weight: 700;
+            font-size: 12px;
+            font-family: Arial, sans-serif;
+        }
+        .body-wrap { padding: 22px 24px; }
+        .lang-selector {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+        .lang-btn {
+            background: #eef2f7;
+            border: 1px solid var(--border-color);
+            color: var(--safety-blue);
+            padding: 6px 13px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+        }
+        .lang-btn.active {
+            background: var(--safety-blue);
+            border-color: var(--safety-blue);
+            color: #fff;
+        }
+        .section-card {
+            background: var(--section-bg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--safety-blue);
+            padding: 16px;
+            margin-bottom: 16px;
+            border-radius: 4px;
+        }
+        .section-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 15px;
+            color: var(--safety-blue);
+            font-family: Arial, sans-serif;
+        }
+        .section-card p, .section-card li {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #222;
+            margin: 0 0 8px 0;
+        }
+        .section-card ol { padding-left: 20px; margin: 8px 0 0 0; }
+        .section-card label { font-size: 14px; color: #333; }
+        input[type="text"], select, textarea {
+            width: 100%;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            color: #222;
+            padding: 10px;
+            border-radius: 4px;
+            box-sizing: border-box;
+            margin-top: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+        input[type="text"]:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--safety-blue);
+            box-shadow: 0 0 0 2px rgba(40,99,159,0.12);
+        }
+        textarea { resize: vertical; }
+        .video-section { border-left-color: var(--hazard-amber); }
+        .video-section h3 { color: #a06800; }
+        .video-timer-bar {
+            background: #fff3cd;
+            border: 1px solid var(--hazard-amber);
+            border-radius: 4px;
+            padding: 10px 14px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #7a5c00;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .timer-icon { font-size: 18px; }
+        .timer-countdown { font-weight: 700; font-size: 15px; color: var(--safety-blue); min-width: 38px; }
+        .video-launch-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #fff;
+            border: 2px solid var(--hazard-amber);
+            border-radius: 6px;
+            padding: 16px;
+            margin-top: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: background 0.2s;
+        }
+        .video-launch-btn:hover { background: #fffbe6; }
+        .video-launch-btn .play-icon { font-size: 24px; color: var(--hazard-amber); }
+        .video-launch-btn strong { font-size: 14px; color: var(--safety-blue); font-family: Arial, sans-serif; }
+        .video-locked-msg { text-align: center; font-size: 13px; color: #888; margin-top: 8px; display: none; }
+        .quiz-option {
+            display: block;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            padding: 11px 13px;
+            margin-top: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #222;
+            transition: border-color 0.15s;
+        }
+        .quiz-option:hover { border-color: var(--safety-blue); }
+        input[type="radio"] { margin-right: 10px; accent-color: var(--safety-blue); }
+        .feedback { margin-top: 8px; font-weight: bold; font-size: 14px; display: none; }
+        .feedback.correct { color: var(--success-green); display: block; }
+        .feedback.wrong { color: #c0392b; display: block; }
+        .btn {
+            width: 100%;
+            background: #c8d4e0;
+            color: #7a8fa0;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: not-allowed;
+            margin-top: 8px;
+            font-family: Arial, sans-serif;
+        }
+        .btn.active { background: var(--safety-blue); color: #fff; cursor: pointer; }
+        .btn.active:hover { background: #1e4e7e; }
+        #confirmation-screen { display: none; text-align: center; padding: 40px 24px; }
+        .confirm-icon { font-size: 56px; margin-bottom: 16px; }
+        .confirm-title { font-size: 22px; font-weight: 700; color: var(--success-green); margin-bottom: 10px; font-family: Arial, sans-serif; }
+        .confirm-sub { font-size: 15px; color: #444; line-height: 1.6; margin-bottom: 20px; }
+        .confirm-detail { background: var(--section-bg); border: 1px solid var(--border-color); border-radius: 6px; padding: 14px 18px; text-align: left; font-size: 13px; color: #333; line-height: 1.8; margin-bottom: 20px; }
+        .confirm-detail strong { color: var(--safety-blue); }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header-top">
+        <div class="header-logo-row">
+            <div class="logo-name">Lammers <span>Beton</span></div>
+            <span class="header-badge">KAM</span>
+        </div>
+        <h1 id="txt-title">Toolbox: Gevaren van Kwartsstof</h1>
+        <p id="txt-subtitle">Verplichte veiligheidsinstructie</p>
+    </div>
+
+    <div class="body-wrap">
+        <div class="lang-selector">
+            <button class="lang-btn active" onclick="switchLanguage('nl', event)">NL</button>
+            <button class="lang-btn" onclick="switchLanguage('en', event)">EN</button>
+            <button class="lang-btn" onclick="switchLanguage('pl', event)">PL</button>
+            <button class="lang-btn" onclick="switchLanguage('de', event)">DE</button>
+            <button class="lang-btn" onclick="switchLanguage('uk', event)">UK</button>
+            <button class="lang-btn" onclick="switchLanguage('hu', event)">HU</button>
+            <button class="lang-btn" onclick="switchLanguage('pt', event)">PT</button>
+        </div>
+
+        <div id="main-form">
+            <div class="section-card">
+                <h3 id="txt-sec1">1. Uw Gegevens</h3>
+                <label id="txt-label-name">Volledige naam:</label>
+                <input type="text" id="emp_name" oninput="checkQuiz()">
+                <label id="txt-label-dept" style="display:block;margin-top:10px;">Locatie:</label>
+                <select id="emp_dept" onchange="checkQuiz()">
+                    <option value="">-- Selecteer --</option>
+                    <option value="Trancheeweg">Trancheeweg</option>
+                    <option value="Oude Graaf">Oude Graaf</option>
+                    <option value="Lozerweg">Lozerweg</option>
+                </select>
+                <label id="txt-label-func" style="display:block;margin-top:10px;">Functie:</label>
+                <select id="emp_func" onchange="checkQuiz()">
+                    <option value="">-- Selecteer --</option>
+                    <option value="Storter">Storter</option>
+                    <option value="Afwerker">Afwerker</option>
+                    <option value="Ontkister">Ontkister</option>
+                    <option value="Bovenloopkraanmachinist">Bovenloopkraanmachinist</option>
+                    <option value="Kraanmachinist">Kraanmachinist</option>
+                    <option value="Betonreparateur">Betonreparateur</option>
+                    <option value="Productieleider">Productieleider</option>
+                    <option value="Voorman">Voorman</option>
+                    <option value="Timmerman">Timmerman</option>
+                    <option value="Vlechter">Vlechter</option>
+                    <option value="Expeditiemedewerker">Expeditiemedewerker</option>
+                    <option value="Magazijnmedewerker">Magazijnmedewerker</option>
+                    <option value="Technische dienst">Technische dienst</option>
+                    <option value="Betontechnoloog">Betontechnoloog</option>
+                    <option value="Molenbaas">Molenbaas</option>
+                    <option value="Kwaliteitscontroleur">Kwaliteitscontroleur</option>
+                    <option value="Overig">Overig</option>
+                </select>
+            </div>
+
+            <div class="section-card video-section">
+                <h3 id="txt-sec2">2. Bekijk de Video</h3>
+                <p id="txt-video-p">Klik op de knop om de video te openen. Na het openen start een wachttijd van 3 minuten voordat de vragen beschikbaar komen.</p>
+                <a href="https://www.youtube.com/watch?v=tA5eZxtd2GI" target="_blank" class="video-launch-btn" id="video-btn" onclick="startVideoTimer()">
+                    <span class="play-icon">&#9654;</span>
+                    <strong id="txt-video-btn">Bewust Veilig Toolbox: Kwartsstof (2026)</strong>
+                </a>
+                <div class="video-timer-bar" id="timer-bar" style="display:none;">
+                    <span class="timer-icon">&#9201;</span>
+                    <span id="txt-timer-label">Vragen beschikbaar over:</span>
+                    <span class="timer-countdown" id="timer-display">3:00</span>
+                </div>
+                <div class="video-locked-msg" id="video-locked-msg"></div>
+            </div>
+
+            <div id="questions-wrapper" style="display:none;">
+                <div class="section-card">
+                    <h3 id="txt-sec3-new">3. Kwartsstof bij Lammers Beton</h3>
+                    <div id="txt-body-new">
+                        <p>Kwartsstof komt bij ons vrij bij het droog bewerken van uitgehard beton: zagen, slijpen, boren, frezen en het nabewerken of repareren van elementen, onder andere op het tasveld. Ook droog vegen en schoonblazen met perslucht brengt stof in de lucht. Kwartsstof is kankerverwekkend en niet of nauwelijks zichtbaar.</p>
+                        <p>De wettelijke grenswaarde is 0,075 mg/m3 respirabel kwarts, gemeten als gemiddelde over een werkdag van 8 uur. Deze waarde wordt naar verwachting verlaagd. Het uitgangspunt is daarom altijd: blootstelling zo laag mogelijk houden en streven naar nul. Ter illustratie: droog vegen geeft al een 13 keer te hoge blootstelling, boren 33 keer, en frezen, schuren en slijpen tot 200 keer de grenswaarde.</p>
+                        <p><strong>Onze maatregelen, in deze volgorde:</strong></p>
+                        <ol>
+                            <li><strong>Beperk bewerkingen.</strong> Maatvoering en sparingen worden zoveel mogelijk in de mal gemaakt, niet achteraf gezaagd of geboord.</li>
+                            <li><strong>Werk nat of met afzuiging.</strong> Gebruik gereedschap met watertoevoer of geintegreerde stofafzuiging. Opruimen doe je met de industriele stofzuiger, nooit door droog vegen of met perslucht.</li>
+                            <li><strong>Houd afstand.</strong> Voer stofvormende werkzaamheden zoveel mogelijk uit op afstand van collegas.</li>
+                            <li><strong>Adembescherming.</strong> Bij droge bewerking of wanneer afzuiging onvoldoende is, draag je het door Lammers Beton verstrekte masker met P3-filter. Een goede pasvorm is verplicht. Gelaatsbeharing op de afdichtrand maakt het masker onbetrouwbaar en is daarom niet toegestaan bij maskergebruik.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h3 id="txt-sec3">4. Vraag 1 (Gevaren &amp; PBM)</h3>
+                    <p id="txt-q1-p">Kwartsstof is tot 100 keer kleiner dan een zandkorrel. Wanneer moet u verplicht adembescherming dragen?</p>
+                    <label class="quiz-option"><input type="radio" name="q1" value="wrong" onchange="checkQuiz()"> <span id="txt-q1-o1">Alleen als ik de stofwolken met het blote oog kan zien.</span></label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="correct" onchange="checkQuiz()"> <span id="txt-q1-o2">Altijd wanneer er beton bewerkt wordt waarbij stof vrijkomt, omdat de gevaarlijkste deeltjes onzichtbaar zijn.</span></label>
+                    <div id="feedback-q1" class="feedback"></div>
+                </div>
+
+                <div class="section-card">
+                    <h3 id="txt-sec4">5. Vraag 2 (Omgeving)</h3>
+                    <p id="txt-q2-p">U bent zelf niet aan het zagen, maar een collega vlak naast u bewerkt beton waarbij stof vrijkomt. Wat doet u?</p>
+                    <label class="quiz-option"><input type="radio" name="q2" value="wrong" onchange="checkQuiz()"> <span id="txt-q2-o1">Niets, ik werk zelf niet met de machine dus ik loop geen risico.</span></label>
+                    <label class="quiz-option"><input type="radio" name="q2" value="correct" onchange="checkQuiz()"> <span id="txt-q2-o2">Ik houd mijn omgeving in de gaten, bewaar afstand en zet direct mijn adembescherming op.</span></label>
+                    <div id="feedback-q2" class="feedback"></div>
+                </div>
+
+                <div class="section-card">
+                    <h3 id="txt-sec5">6. Vraag 3 (Elkaar Aanspreken)</h3>
+                    <p id="txt-q3-p">U ziet dat een collega beton bewerkt maar vergeten is zijn adembescherming op te zetten. Wat doet u?</p>
+                    <label class="quiz-option"><input type="radio" name="q3" value="wrong" onchange="checkQuiz()"> <span id="txt-q3-o1">Ik zeg niks. Het is zijn eigen verantwoordelijkheid en zijn eigen gezondheid.</span></label>
+                    <label class="quiz-option"><input type="radio" name="q3" value="correct" onchange="checkQuiz()"> <span id="txt-q3-o2">Ik spreek mijn collega direct aan, herinner hem aan het gevaar en vraag hem zijn adembescherming op te zetten. Veiligheid doen we samen.</span></label>
+                    <div id="feedback-q3" class="feedback"></div>
+                </div>
+
+                <div class="section-card" style="border-left-color: var(--success-green);">
+                    <h3 style="color:var(--success-green);margin:0 0 8px 0;font-size:15px;" id="txt-sec-comments">Vragen of opmerkingen</h3>
+                    <label id="txt-label-comments" for="emp_comments">Heeft u vragen of opmerkingen? Uw vraag wordt binnen een week beantwoord door de KAM-afdeling.</label>
+                    <textarea id="emp_comments" rows="3" placeholder="..."></textarea>
+                </div>
+
+                <button id="submitBtn" class="btn" disabled onclick="submitToolbox()">Toolbox Aftekenen</button>
+            </div>
+        </div>
+
+        <div id="confirmation-screen">
+            <div class="confirm-icon">&#10003;</div>
+            <div class="confirm-title" id="conf-title">Toolbox afgetekend</div>
+            <div class="confirm-sub" id="conf-sub">Uw deelname is geregistreerd. U kunt deze pagina sluiten.</div>
+            <div class="confirm-detail" id="conf-detail"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+const TIMER_SECONDS = 180;
+let timerInterval = null;
+let timerDone = false;
+let alreadySubmitted = false;
+let currentLang = "nl";
+
+const docData = {
+    nl: {
+        title: "Toolbox: Gevaren van Kwartsstof", subtitle: "Verplichte veiligheidsinstructie",
+        sec1: "1. Uw Gegevens", labelName: "Volledige naam:", labelDept: "Locatie:", labelFunc: "Functie:",
+        sec2: "2. Bekijk de Video",
+        videoP: "Klik op de knop om de video te openen. Na het openen start een wachttijd van 3 minuten voordat de vragen beschikbaar komen.",
+        videoBtn: "Bewust Veilig Toolbox: Kwartsstof (2026)", timerLabel: "Vragen beschikbaar over:",
+        sec3_new: "3. Kwartsstof bij Lammers Beton",
+        body_new: `<p>Kwartsstof komt bij ons vrij bij het droog bewerken van uitgehard beton: zagen, slijpen, boren, frezen en het nabewerken of repareren van elementen, onder andere op het tasveld. Ook droog vegen en schoonblazen met perslucht brengt stof in de lucht. Kwartsstof is kankerverwekkend en niet of nauwelijks zichtbaar.</p><p>De wettelijke grenswaarde is 0,075 mg/m3 respirabel kwarts, gemeten als gemiddelde over een werkdag van 8 uur. Deze waarde wordt naar verwachting verlaagd. Het uitgangspunt is daarom altijd: blootstelling zo laag mogelijk houden en streven naar nul. Ter illustratie: droog vegen geeft al een 13 keer te hoge blootstelling, boren 33 keer, en frezen, schuren en slijpen tot 200 keer de grenswaarde.</p><p><strong>Onze maatregelen, in deze volgorde:</strong></p><ol><li><strong>Beperk bewerkingen.</strong> Maatvoering en sparingen worden zoveel mogelijk in de mal gemaakt, niet achteraf gezaagd of geboord.</li><li><strong>Werk nat of met afzuiging.</strong> Gebruik gereedschap met watertoevoer of geintegreerde stofafzuiging. Opruimen doe je met de industriele stofzuiger, nooit door droog vegen of met perslucht.</li><li><strong>Houd afstand.</strong> Voer stofvormende werkzaamheden zoveel mogelijk uit op afstand van collegas.</li><li><strong>Adembescherming.</strong> Bij droge bewerking of wanneer afzuiging onvoldoende is, draag je het door Lammers Beton verstrekte masker met P3-filter. Een goede pasvorm is verplicht. Gelaatsbeharing op de afdichtrand maakt het masker onbetrouwbaar en is daarom niet toegestaan bij maskergebruik.</li></ol>`,
+        sec3: "4. Vraag 1 (Gevaren & PBM)", q1P: "Kwartsstof is tot 100 keer kleiner dan een zandkorrel. Wanneer moet u verplicht adembescherming dragen?",
+        q1o1: "Alleen als ik de stofwolken met het blote oog kan zien.", q1o2: "Altijd wanneer er beton bewerkt wordt waarbij stof vrijkomt, omdat de gevaarlijkste deeltjes onzichtbaar zijn.",
+        sec4: "5. Vraag 2 (Omgeving)", q2P: "U bent zelf niet aan het zagen, maar een collega vlak naast u bewerkt beton waarbij stof vrijkomt. Wat doet u?",
+        q2o1: "Niets, ik werk zelf niet met de machine dus ik loop geen risico.", q2o2: "Ik houd mijn omgeving in de gaten, bewaar afstand en zet direct mijn adembescherming op.",
+        sec5: "6. Vraag 3 (Elkaar Aanspreken)", q3P: "U ziet dat een collega beton bewerkt maar vergeten is zijn adembescherming op te zetten. Wat doet u?",
+        q3o1: "Ik zeg niks. Het is zijn eigen verantwoordelijkheid en zijn eigen gezondheid.", q3o2: "Ik spreek mijn collega direct aan, herinner hem aan het gevaar en vraag hem zijn adembescherming op te zetten. Veiligheid doen we samen.",
+        secComments: "Vragen of opmerkingen", labelComments: "Heeft u vragen of opmerkingen? Uw vraag wordt binnen een week beantwoord door de KAM-afdeling.",
+        btn: "Toolbox Aftekenen", correct: "Correct.", wrong: "Onjuist. Heroverweeg de veiligheidsregels.",
+        confTitle: "Toolbox afgetekend", confSub: "Uw deelname is geregistreerd. U kunt deze pagina sluiten.",
+        confDetail: (name, func, dept, time) => `<strong>Naam:</strong> ${name}<br><strong>Functie:</strong> ${func}<br><strong>Locatie:</strong> ${dept}<br><strong>Tijdstip:</strong> ${time}<br><strong>Onderwerp:</strong> Kwartsstof`
+    },
+    en: {
+        title: "Toolbox: Dangers of Silica Dust", subtitle: "Mandatory safety instruction",
+        sec1: "1. Your Details", labelName: "Full name:", labelDept: "Location:", labelFunc: "Job title:",
+        sec2: "2. Watch the Video",
+        videoP: "Click the button to open the video. After opening, a 3-minute waiting period starts before the questions become available.",
+        videoBtn: "Conscious Safety Toolbox: Silica Dust (2026)", timerLabel: "Questions available in:",
+        sec3_new: "3. Silica Dust at Lammers Beton",
+        body_new: `<p>Silica dust is released during dry processing of hardened concrete: sawing, grinding, drilling, milling, and finishing or repairing elements, including on the yard. Dry sweeping and blowing with compressed air also release dust. Silica dust is carcinogenic and virtually invisible.</p><p>The legal limit is 0.075 mg/m3 respirable silica over an 8-hour workday. This value is expected to be reduced. The principle is always: keep exposure as low as possible. Dry sweeping already gives 13 times the limit, drilling 33 times, milling and grinding up to 200 times.</p><p><strong>Our measures, in order:</strong></p><ol><li><strong>Limit operations.</strong> Dimensions and openings are made in the mold where possible, not sawn or drilled afterwards.</li><li><strong>Work wet or with extraction.</strong> Use tools with water supply or dust extraction. Clean up with the industrial vacuum, never by dry sweeping or compressed air.</li><li><strong>Keep distance.</strong> Perform dust-generating work away from colleagues.</li><li><strong>Respiratory protection.</strong> During dry processing, wear the P3 filter mask provided by Lammers Beton. Proper fit is mandatory. Facial hair on the sealing edge is not permitted when wearing a mask.</li></ol>`,
+        sec3: "4. Question 1 (Dangers & PPE)", q1P: "Silica dust is up to 100 times smaller than a grain of sand. When must you wear respiratory protection?",
+        q1o1: "Only when I can see dust clouds with my own eyes.", q1o2: "Always when concrete is processed and dust is released, because the most dangerous particles are invisible.",
+        sec4: "5. Question 2 (Surroundings)", q2P: "You are not cutting, but a colleague next to you is processing concrete and releasing dust. What do you do?",
+        q2o1: "Nothing, I am not operating the machine so I am not at risk.", q2o2: "I keep a close eye on my surroundings, keep distance, and immediately put on my respiratory protection.",
+        sec5: "6. Question 3 (Accountability)", q3P: "You notice a colleague processing concrete but forgetting to wear respiratory protection. What do you do?",
+        q3o1: "I say nothing. It is his own responsibility and health.", q3o2: "I address my colleague directly, remind him of the danger, and ask him to put on his protection. Safety is a team effort.",
+        secComments: "Questions or comments", labelComments: "Do you have questions or comments? Your question will be answered within a week by the QHSE department.",
+        btn: "Sign off Toolbox", correct: "Correct.", wrong: "Incorrect. Please reconsider the safety rules.",
+        confTitle: "Toolbox signed off", confSub: "Your participation has been registered. You can close this page.",
+        confDetail: (name, func, dept, time) => `<strong>Name:</strong> ${name}<br><strong>Job title:</strong> ${func}<br><strong>Location:</strong> ${dept}<br><strong>Time:</strong> ${time}<br><strong>Subject:</strong> Silica Dust`
+    },
+    pl: {
+        title: "Toolbox: Zagrożenia pyłem krzemionkowym", subtitle: "Obowiązkowy instruktaż bezpieczeństwa",
+        sec1: "1. Twoje dane", labelName: "Imię i nazwisko:", labelDept: "Lokalizacja:", labelFunc: "Stanowisko:",
+        sec2: "2. Obejrzyj wideo",
+        videoP: "Kliknij przycisk, aby otworzyć film. Po otwarciu rozpocznie się 3-minutowy czas oczekiwania przed pojawieniem się pytań.",
+        videoBtn: "Toolbox: Pył Krzemionkowy (2026)", timerLabel: "Pytania dostępne za:",
+        sec3_new: "3. Pył krzemionkowy w Lammers Beton",
+        body_new: `<p>Pył krzemionkowy uwalnia się podczas suchej obrobki betonu: cięcia, szlifowania, wiercenia, frezowania oraz naprawy elementów. Zamiatanie na sucho i sprężone powietrze również unoszą pył. Pył krzemionkowy jest rakotwórczy i praktycznie niewidoczny.</p><p>Limit: 0,075 mg/m3. Suche zamiatanie przekracza go 13-krotnie, wiercenie 33-krotnie, frezowanie do 200-krotnie.</p><p><strong>Nasze środki:</strong></p><ol><li><strong>Ograniczaj obróbkę.</strong></li><li><strong>Pracuj na mokro lub z odsysaniem.</strong> Sprzątaj odkurzaczem przemysłowym.</li><li><strong>Zachowaj dystans.</strong></li><li><strong>Ochrona dróg oddechowych.</strong> Maska P3 od Lammers Beton. Zarost niedozwolony przy masce.</li></ol>`,
+        sec3: "4. Pytanie 1", q1P: "Kiedy należy nosić ochronę dróg oddechowych?",
+        q1o1: "Tylko gdy widzę pył gołym okiem.", q1o2: "Zawsze przy obróbce betonu, bo najgroźniejsze cząstki są niewidoczne.",
+        sec4: "5. Pytanie 2", q2P: "Kolega obok Ciebie obrabia beton i unosi pył. Co robisz?",
+        q2o1: "Nic, sam nie obsługuję maszyny.", q2o2: "Zachowuję dystans i natychmiast zakładam maskę.",
+        sec5: "6. Pytanie 3", q3P: "Kolega zapomniał maski. Co robisz?",
+        q3o1: "Nic nie mówię, to jego sprawa.", q3o2: "Zwracam uwagę i proszę o założenie maski.",
+        secComments: "Pytania lub uwagi", labelComments: "Masz pytania? Odpowiemy w ciągu tygodnia.",
+        btn: "Podpisz Toolbox", correct: "Prawidłowo.", wrong: "Nieprawidłowo. Przemyśl zasady bezpieczeństwa.",
+        confTitle: "Toolbox podpisany", confSub: "Twoje uczestnictwo zostało zarejestrowane. Możesz zamknąć tę stronę.",
+        confDetail: (name, func, dept, time) => `<strong>Imię:</strong> ${name}<br><strong>Stanowisko:</strong> ${func}<br><strong>Lokalizacja:</strong> ${dept}<br><strong>Czas:</strong> ${time}<br><strong>Temat:</strong> Pył krzemionkowy`
+    },
+    de: {
+        title: "Toolbox: Gefahren von Quarzstaub", subtitle: "Obligatorische Sicherheitsunterweisung",
+        sec1: "1. Ihre Daten", labelName: "Vollständiger Name:", labelDept: "Standort:", labelFunc: "Funktion:",
+        sec2: "2. Video ansehen",
+        videoP: "Klicken Sie den Button, um das Video zu öffnen. Nach dem Öffnen startet eine 3-minütige Wartezeit, bevor die Fragen erscheinen.",
+        videoBtn: "Bewust Veilig Toolbox: Quarzstaub (2026)", timerLabel: "Fragen verfügbar in:",
+        sec3_new: "3. Quarzstaub bei Lammers Beton",
+        body_new: `<p>Quarzstaub entsteht bei der Trockensbearbeitung von Beton: Sägen, Schleifen, Bohren, Fräsen und Nachbearbeiten. Auch Trockenfegen und Druckluft setzen Staub frei. Quarzstaub ist krebserregend und kaum sichtbar.</p><p>Grenzwert: 0,075 mg/m3. Trockenfegen überschreitet ihn 13-fach, Bohren 33-fach, Fräsen bis 200-fach.</p><p><strong>Unsere Maßnahmen:</strong></p><ol><li><strong>Bearbeitungen begrenzen.</strong></li><li><strong>Nass oder mit Absaugung arbeiten.</strong> Reinigung mit Industriestaubsauger.</li><li><strong>Abstand halten.</strong></li><li><strong>Atemschutz.</strong> P3-Maske von Lammers Beton. Gesichtsbehaarung am Dichtrand nicht erlaubt.</li></ol>`,
+        sec3: "4. Frage 1", q1P: "Wann müssen Sie Atemschutz tragen?",
+        q1o1: "Nur wenn ich Staubwolken sehe.", q1o2: "Immer bei der Betonbearbeitung, da die gefährlichsten Partikel unsichtbar sind.",
+        sec4: "5. Frage 2", q2P: "Ein Kollege neben Ihnen bearbeitet Beton und erzeugt Staub. Was tun Sie?",
+        q2o1: "Nichts, ich arbeite nicht an der Maschine.", q2o2: "Ich halte Abstand und setze sofort meinen Atemschutz auf.",
+        sec5: "6. Frage 3", q3P: "Ein Kollege hat seinen Atemschutz vergessen. Was tun Sie?",
+        q3o1: "Ich sage nichts, es ist seine Verantwortung.", q3o2: "Ich spreche ihn an und bitte ihn, den Atemschutz aufzusetzen.",
+        secComments: "Fragen oder Anmerkungen", labelComments: "Haben Sie Fragen? Wir antworten innerhalb einer Woche.",
+        btn: "Toolbox unterzeichnen", correct: "Richtig.", wrong: "Falsch. Bitte überdenken Sie die Regeln.",
+        confTitle: "Toolbox unterzeichnet", confSub: "Ihre Teilnahme wurde registriert. Sie können diese Seite schließen.",
+        confDetail: (name, func, dept, time) => `<strong>Name:</strong> ${name}<br><strong>Funktion:</strong> ${func}<br><strong>Standort:</strong> ${dept}<br><strong>Zeit:</strong> ${time}<br><strong>Thema:</strong> Quarzstaub`
+    },
+    uk: {
+        title: "Toolbox: Небезпека кварцового пилу", subtitle: "Обов'язковий інструктаж з безпеки",
+        sec1: "1. Ваші дані", labelName: "Повне ім'я:", labelDept: "Локація:", labelFunc: "Посада:",
+        sec2: "2. Перегляньте відео",
+        videoP: "Натисніть кнопку для перегляду відео. Після відкриття почнеться 3-хвилинний відлік перед появою питань.",
+        videoBtn: "Toolbox: Кварцовий пил (2026)", timerLabel: "Питання доступні через:",
+        sec3_new: "3. Кварцовий пил у Lammers Beton",
+        body_new: `<p>Кварцовий пил виділяється при сухій обробці бетону. Є канцерогенним і практично невидимим. Межа: 0,075 мг/м3.</p><p><strong>Наші заходи:</strong></p><ol><li>Обмежуйте обробку.</li><li>Працюйте на мокру або з витяжкою.</li><li>Тримайте дистанцію.</li><li>Маска P3 від Lammers Beton обов'язкова.</li></ol>`,
+        sec3: "4. Питання 1", q1P: "Коли обов'язково носити захист органів дихання?",
+        q1o1: "Тільки коли бачу пил.", q1o2: "Завжди при обробці бетону, бо небезпечні частинки невидимі.",
+        sec4: "5. Питання 2", q2P: "Колега поряд обробляє бетон і виділяє пил. Що робите?",
+        q2o1: "Нічого, я не працюю з машиною.", q2o2: "Тримаю дистанцію і одягаю маску.",
+        sec5: "6. Питання 3", q3P: "Колега забув маску. Що робите?",
+        q3o1: "Нічого не кажу.", q3o2: "Нагадую і прошу одягнути маску.",
+        secComments: "Питання або зауваження", labelComments: "Є питання? Відповімо протягом тижня.",
+        btn: "Підписати інструктаж", correct: "Правильно.", wrong: "Неправильно. Перегляньте правила.",
+        confTitle: "Інструктаж підписано", confSub: "Вашу участь зареєстровано. Можете закрити сторінку.",
+        confDetail: (name, func, dept, time) => `<strong>Ім'я:</strong> ${name}<br><strong>Посада:</strong> ${func}<br><strong>Локація:</strong> ${dept}<br><strong>Час:</strong> ${time}<br><strong>Тема:</strong> Кварцовий пил`
+    },
+    hu: {
+        title: "Toolbox: A kvarcpor veszélyei", subtitle: "Kötelező biztonsági oktatás",
+        sec1: "1. Az Ön adatai", labelName: "Teljes név:", labelDept: "Helyszín:", labelFunc: "Munkakör:",
+        sec2: "2. Videó megtekintése",
+        videoP: "Kattintson a gombra a videó megnyitásához. A megnyitás után 3 perces várakozási idő kezdődik.",
+        videoBtn: "Toolbox: Kvarcpor (2026)", timerLabel: "Kérdések elérhetők:",
+        sec3_new: "3. Kvarcpor a Lammers Betonnál",
+        body_new: `<p>Kvarcpor a beton száraz megmunkálásakor szabadul fel. Rákkeltő és alig látható. Határérték: 0,075 mg/m3.</p><p><strong>Intézkedéseink:</strong></p><ol><li>Műveletek korlátozása.</li><li>Nedves munkavégzés vagy elszívás. Takarítás ipari porszívóval.</li><li>Távolságtartás.</li><li>P3 szűrős maszk a Lammers Betontól kötelező.</li></ol>`,
+        sec3: "4. Kérdés 1", q1P: "Mikor kötelező légzésvédőt viselni?",
+        q1o1: "Csak ha látom a porfelhőt.", q1o2: "Mindig betonmegmunkáláskor, mert a veszélyes részecskék láthatatlanok.",
+        sec4: "5. Kérdés 2", q2P: "Kollégája port okozó betonmunkát végez mellette. Mit tesz?",
+        q2o1: "Semmit, nem én dolgozom a géppel.", q2o2: "Távolságot tartok és azonnal felveszem a maszkot.",
+        sec5: "6. Kérdés 3", q3P: "Kollégája elfelejtette a maszkot. Mit tesz?",
+        q3o1: "Nem szólok, ez az ő felelőssége.", q3o2: "Megszólítom és kérem, vegye fel a maszkot.",
+        secComments: "Kérdések vagy megjegyzések", labelComments: "Van kérdése? Egy héten belül válaszolunk.",
+        btn: "Toolbox aláírása", correct: "Helyes.", wrong: "Helytelen. Gondolja át a szabályokat.",
+        confTitle: "Toolbox aláírva", confSub: "Részvételét regisztráltuk. Bezárhatja az oldalt.",
+        confDetail: (name, func, dept, time) => `<strong>Név:</strong> ${name}<br><strong>Munkakör:</strong> ${func}<br><strong>Helyszín:</strong> ${dept}<br><strong>Idő:</strong> ${time}<br><strong>Téma:</strong> Kvarcpor`
+    },
+    pt: {
+        title: "Toolbox: Perigos da Poeira de Sílica", subtitle: "Instrução de segurança obrigatória",
+        sec1: "1. Seus Dados", labelName: "Nome completo:", labelDept: "Localização:", labelFunc: "Função:",
+        sec2: "2. Assistir ao Vídeo",
+        videoP: "Clique no botão para abrir o vídeo. Após abrir, inicia um período de espera de 3 minutos antes das perguntas.",
+        videoBtn: "Toolbox: Poeira de Sílica (2026)", timerLabel: "Perguntas disponíveis em:",
+        sec3_new: "3. Poeira de Sílica na Lammers Beton",
+        body_new: `<p>A poeira de sílica é liberada durante o processamento a seco de concreto. É cancerígena e praticamente invisível. Limite: 0,075 mg/m3.</p><p><strong>Nossas medidas:</strong></p><ol><li>Limitar operações.</li><li>Trabalhar a úmido ou com exaustão. Limpeza com aspirador industrial.</li><li>Manter distância.</li><li>Máscara P3 da Lammers Beton obrigatória.</li></ol>`,
+        sec3: "4. Pergunta 1", q1P: "Quando é obrigatório usar proteção respiratória?",
+        q1o1: "Apenas se vejo nuvens de poeira.", q1o2: "Sempre quando há processamento de concreto, pois as partículas mais perigosas são invisíveis.",
+        sec4: "5. Pergunta 2", q2P: "Um colega ao seu lado processa concreto e libera poeira. O que faz?",
+        q2o1: "Nada, não estou operando a máquina.", q2o2: "Mantenho distância e coloco imediatamente minha proteção respiratória.",
+        sec5: "6. Pergunta 3", q3P: "Um colega esqueceu a proteção respiratória. O que faz?",
+        q3o1: "Não digo nada, é responsabilidade dele.", q3o2: "Falo diretamente com ele e peço para colocar a proteção.",
+        secComments: "Perguntas ou comentários", labelComments: "Tem perguntas? Responderemos em uma semana.",
+        btn: "Assinar Toolbox", correct: "Correto.", wrong: "Incorreto. Reconsidere as regras de segurança.",
+        confTitle: "Toolbox assinado", confSub: "Sua participação foi registrada. Você pode fechar esta página.",
+        confDetail: (name, func, dept, time) => `<strong>Nome:</strong> ${name}<br><strong>Função:</strong> ${func}<br><strong>Localização:</strong> ${dept}<br><strong>Hora:</strong> ${time}<br><strong>Assunto:</strong> Poeira de Sílica`
+    }
+};
+
+function startVideoTimer() {
+    if (timerDone || timerInterval) return;
+    const bar = document.getElementById("timer-bar");
+    const display = document.getElementById("timer-display");
+    bar.style.display = "flex";
+    let remaining = TIMER_SECONDS;
+    function fmt(s) { const m = Math.floor(s/60); const sec = s%60; return m+":"+(sec<10?"0":"")+sec; }
+    display.innerText = fmt(remaining);
+    timerInterval = setInterval(() => {
+        remaining--;
+        display.innerText = fmt(remaining);
+        if (remaining <= 0) {
+            clearInterval(timerInterval);
+            timerDone = true;
+            bar.style.display = "none";
+            document.getElementById("questions-wrapper").style.display = "block";
+            document.getElementById("questions-wrapper").scrollIntoView({ behavior: "smooth" });
+            checkQuiz();
+        }
+    }, 1000);
+}
+
+function switchLanguage(lang, evt) {
+    currentLang = lang;
+    document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+    if (evt && evt.target) evt.target.classList.add("active");
+    const d = docData[lang];
+    document.getElementById("txt-title").innerText = d.title;
+    document.getElementById("txt-subtitle").innerText = d.subtitle;
+    document.getElementById("txt-sec1").innerText = d.sec1;
+    document.getElementById("txt-label-name").innerText = d.labelName;
+    document.getElementById("txt-label-dept").innerText = d.labelDept;
+    document.getElementById("txt-label-func").innerText = d.labelFunc;
+    document.getElementById("txt-sec2").innerText = d.sec2;
+    document.getElementById("txt-video-p").innerText = d.videoP;
+    document.getElementById("txt-video-btn").innerText = d.videoBtn;
+    document.getElementById("txt-timer-label").innerText = d.timerLabel;
+    document.getElementById("txt-sec3-new").innerText = d.sec3_new;
+    document.getElementById("txt-body-new").innerHTML = d.body_new;
+    document.getElementById("txt-sec3").innerText = d.sec3;
+    document.getElementById("txt-q1-p").innerText = d.q1P;
+    document.getElementById("txt-q1-o1").innerText = d.q1o1;
+    document.getElementById("txt-q1-o2").innerText = d.q1o2;
+    document.getElementById("txt-sec4").innerText = d.sec4;
+    document.getElementById("txt-q2-p").innerText = d.q2P;
+    document.getElementById("txt-q2-o1").innerText = d.q2o1;
+    document.getElementById("txt-q2-o2").innerText = d.q2o2;
+    document.getElementById("txt-sec5").innerText = d.sec5;
+    document.getElementById("txt-q3-p").innerText = d.q3P;
+    document.getElementById("txt-q3-o1").innerText = d.q3o1;
+    document.getElementById("txt-q3-o2").innerText = d.q3o2;
+    document.getElementById("txt-sec-comments").innerText = d.secComments;
+    document.getElementById("txt-label-comments").innerText = d.labelComments;
+    document.getElementById("submitBtn").innerText = d.btn;
+    checkQuiz();
+}
+
+function checkQuiz() {
+    const name = document.getElementById("emp_name").value.trim();
+    const dept = document.getElementById("emp_dept").value;
+    const func = document.getElementById("emp_func").value;
+    let q1Val="", q2Val="", q3Val="";
+    for (const o of document.getElementsByName("q1")) { if (o.checked) q1Val = o.value; }
+    for (const o of document.getElementsByName("q2")) { if (o.checked) q2Val = o.value; }
+    for (const o of document.getElementsByName("q3")) { if (o.checked) q3Val = o.value; }
+    const d = docData[currentLang];
+    let q1ok=false, q2ok=false, q3ok=false;
+    if (q1Val) { const f=document.getElementById("feedback-q1"); if (q1Val==="correct"){f.innerText=d.correct;f.className="feedback correct";q1ok=true;}else{f.innerText=d.wrong;f.className="feedback wrong";} }
+    if (q2Val) { const f=document.getElementById("feedback-q2"); if (q2Val==="correct"){f.innerText=d.correct;f.className="feedback correct";q2ok=true;}else{f.innerText=d.wrong;f.className="feedback wrong";} }
+    if (q3Val) { const f=document.getElementById("feedback-q3"); if (q3Val==="correct"){f.innerText=d.correct;f.className="feedback correct";q3ok=true;}else{f.innerText=d.wrong;f.className="feedback wrong";} }
+    const btn = document.getElementById("submitBtn");
+    if (name.length>3 && dept && func && q1ok && q2ok && q3ok && !alreadySubmitted) {
+        btn.className="btn active"; btn.disabled=false;
+    } else { btn.className="btn"; btn.disabled=true; }
+}
+
+function submitToolbox() {
+    if (alreadySubmitted) return;
+    alreadySubmitted = true;
+    document.getElementById("submitBtn").className = "btn";
+    document.getElementById("submitBtn").disabled = true;
+    const name = document.getElementById("emp_name").value.trim();
+    const dept = document.getElementById("emp_dept").value;
+    const func = document.getElementById("emp_func").value;
+    const comments = document.getElementById("emp_comments").value.trim();
+    const timestamp = new Date().toLocaleString("nl-NL");
+    const logData = { time: timestamp, location: dept, worker: name, function: func, language: currentLang.toUpperCase(), toolbox_subject: "Kwartsstof", comments: comments };
+    const webAppUrl = "https://script.google.com/macros/s/AKfycbypjgO9Y8AG4O6lPJ_tm2pMPK1R1L5B_6LoNQrfW04AJqyJBZqh65-oT4b1T1zHqmL8/exec";
+    fetch(webAppUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(logData) })
+    .then(() => showConfirmation(name, func, dept, timestamp))
+    .catch(() => showConfirmation(name, func, dept, timestamp));
+}
+
+function showConfirmation(name, func, dept, timestamp) {
+    const d = docData[currentLang];
+    document.getElementById("main-form").style.display = "none";
+    const conf = document.getElementById("confirmation-screen");
+    conf.style.display = "block";
+    document.getElementById("conf-title").innerText = d.confTitle;
+    document.getElementById("conf-sub").innerText = d.confSub;
+    document.getElementById("conf-detail").innerHTML = d.confDetail(name, func, dept, timestamp);
+    conf.scrollIntoView({ behavior: "smooth" });
+}
+</script>
+</body>
+</html>
